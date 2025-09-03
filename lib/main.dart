@@ -1,5 +1,5 @@
 import 'package:fitcheck_new/Screens/home_screen.dart';
-import 'package:fitcheck_new/home_screen.dart';
+import 'package:fitcheck_new/Screens/splash_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -15,9 +15,33 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: const Color(0xFFFFFFFF), // white
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFFFFFFF),
+          foregroundColor: Colors.black,
+          elevation: 0,
+        ),
+        textTheme: const TextTheme(
+          bodyMedium: TextStyle(color: Colors.black),
+        ),
       ),
-      home: FitnessDashboard(),
+
+      // dark theme
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF181818), // dark gray
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF181818),
+          foregroundColor: Colors.white,
+          elevation: 0,
+        ),
+        textTheme: const TextTheme(
+          bodyMedium: TextStyle(color: Colors.white),
+        ),
+      ),
+
+      home: SplashScreen(),
     );
   }
 }
